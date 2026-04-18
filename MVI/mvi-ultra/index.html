@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MVI Ultra is a premium multi-model AI workspace prepared for vLLM and H100 GPU deployments.">
+  <title>MVI Ultra | Macro Vision Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <div class="sidebar__scroll">
+        <div class="sidebar__header">
+          <div class="brand">
+            <div class="brand__mark">
+              <img src="assets/logo.svg" alt="MVI Ultra logo">
+            </div>
+            <div class="brand__copy">
+              <h1>MVI Ultra</h1>
+              <p>Macro Vision Intelligence</p>
+            </div>
+          </div>
+          <button class="icon-button sidebar__toggle" id="sidebarToggle" type="button" aria-label="Toggle sidebar">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+
+        <section class="panel panel--selector">
+          <div class="panel__eyebrow">Model Router</div>
+          <h2 class="panel__title">Choose the intelligence profile</h2>
+          <p class="panel__description">Switch response style instantly. Routing is ready for a future vLLM backend.</p>
+
+          <label class="select-field" for="modelSelect">
+            <span class="select-field__label">Active model</span>
+            <div class="select-field__control">
+              <select id="modelSelect" aria-label="Select model"></select>
+              <span class="select-field__chevron"></span>
+            </div>
+          </label>
+
+          <div class="model-card" id="modelDetailsCard">
+            <div class="model-card__pill" id="modelModePill">Smart Mode</div>
+            <h3 id="modelTitle">LLaMA 3 70B</h3>
+            <p id="modelDescription">Large-context reasoning for strategy, explanation, and complex conversations.</p>
+          </div>
+        </section>
+
+        <section class="panel panel--actions">
+          <div class="action-grid">
+            <button class="action-button" id="newChatBtn" type="button">
+              <span class="action-button__icon">+</span>
+              <span class="action-button__label">New Chat</span>
+            </button>
+            <button class="action-button action-button--ghost" id="clearChatBtn" type="button">
+              <span class="action-button__icon">x</span>
+              <span class="action-button__label">Clear Chat</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel panel--history">
+          <div class="section-heading">
+            <div>
+              <div class="panel__eyebrow">Conversations</div>
+              <h2 class="panel__title">Recent chats</h2>
+            </div>
+            <span class="history-count" id="historyCount">0</span>
+          </div>
+          <div class="history-list" id="historyList" aria-live="polite"></div>
+        </section>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <main class="workspace" aria-label="Chat workspace">
+      <header class="workspace__header">
+        <div class="workspace__header-row">
+          <button class="icon-button workspace__menu" id="mobileSidebarToggle" type="button" aria-label="Open sidebar">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <div class="workspace__identity">
+            <div class="workspace__eyebrow">H100-ready interface</div>
+            <h2>Multi-model AI control surface</h2>
+          </div>
+        </div>
+
+        <div class="workspace__status">
+          <div class="status-chip">
+            <span class="status-chip__dot"></span>
+            <span id="activeModelBadge">LLaMA 3 70B | Smart Mode</span>
+          </div>
+          <div class="status-chip status-chip--soft">
+            <span>Standalone frontend simulator</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="chat-stage">
+        <div class="chat-stream" id="chatContainer" aria-live="polite"></div>
+      </section>
+
+      <section class="composer-shell">
+        <form class="composer" id="chatForm">
+          <div class="composer__frame">
+            <textarea
+              id="promptInput"
+              class="composer__input"
+              placeholder="Message MVI Ultra..."
+              rows="1"
+              aria-label="Type your prompt"
+            ></textarea>
+            <button id="sendButton" class="composer__send" type="submit" disabled>
+              <span>Send</span>
+            </button>
+          </div>
+
+          <div class="composer__footer">
+            <div class="composer__hint" id="composerHint">Routing to LLaMA 3 70B in Smart Mode.</div>
+            <div class="composer__hint">Press Enter to send. Shift + Enter for a new line.</div>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="utils/helpers.js"></script>
+  <script src="utils/storage.js"></script>
+  <script src="components/sidebar.js"></script>
+  <script src="components/chat.js"></script>
+  <script src="components/input.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

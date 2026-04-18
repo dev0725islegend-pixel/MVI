@@ -1,0 +1,26 @@
+<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="160" height="160" rx="36" fill="url(#surface)"/>
+  <rect x="10" y="10" width="140" height="140" rx="30" fill="url(#inner)" stroke="#7DD3FC" stroke-opacity="0.18"/>
+  <path d="M38 112L54 46H69L80 88L91 46H106L122 112H106L97 70L86 112H73L62 70L54 112H38Z" fill="url(#mark)"/>
+  <path d="M118 42C118 36.4772 122.477 32 128 32H134C139.523 32 144 36.4772 144 42V48C144 53.5228 139.523 58 134 58H128C122.477 58 118 53.5228 118 48V42Z" fill="url(#dot)"/>
+  <circle cx="126" cy="122" r="12" fill="url(#dot)"/>
+  <defs>
+    <linearGradient id="surface" x1="16" y1="12" x2="140" y2="148" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="22" y1="24" x2="128" y2="138" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111C38"/>
+      <stop offset="1" stop-color="#08101F"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="40" y1="38" x2="122" y2="118" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E0F2FE"/>
+      <stop offset="0.48" stop-color="#7DD3FC"/>
+      <stop offset="1" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="dot" x1="118" y1="32" x2="144" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67E8F9"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+</svg>
